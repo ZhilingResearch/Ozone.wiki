@@ -15,7 +15,7 @@ This document defines the unified data format for trajectory data provided.
 | totalFrames | Total number of frames in the file | - |
 | duration | Duration of the file | second |
 | map | Bird's-eye view map corresponding to the site | - |
-| laneRange | Marked lane areas, if any | - |
+| laneRange | Marked lane areas, if any | pixel |
 
 The coordinate relationship between the provided trajectory position and the base map is shown in the figure.
 
@@ -27,22 +27,30 @@ The coordinate relationship between the provided trajectory position and the bas
 | ---- | ----------- | ---- |
 | frameNum | Frame number of the vehicle waypoint captured at 30 frames per second | - |
 | carId | Vehicle unique identifier that remains consistent for all vehicle waypoints across the entire video | - |
-| carCenterX | x-coordinate of vehicle bounding box center point | meter |
-| carCenterY | y-coordinate of vehicle bounding box center point | meter |
-| boundingBox1X | x-coordinate of vehicle bounding box vertex 1 | meter |
-| boundingBox1Y | y-coordinate of vehicle bounding box vertex 1 | meter |
-| boundingBox2X | x-coordinate of vehicle bounding box vertex 2 | meter |
-| boundingBox2Y | y-coordinate of vehicle bounding box vertex 2 | meter |
-| boundingBox3X | x-coordinate of vehicle bounding box vertex 3 | meter |
-| boundingBox3Y | y-coordinate of vehicle bounding box vertex 3 | meter |
-| boundingBox4X | x-coordinate of vehicle bounding box vertex 4 | meter |
-| boundingBox4Y | y-coordinate of vehicle bounding box vertex 4 | meter |
-| length | Vehicle length | meter |
-| width | Vehicle width | meter |
+| carCenterX | Pixel x-coordinate of vehicle bounding box center point | pixel |
+| carCenterY | Pixel y-coordinate of vehicle bounding box center point | pixel |
+| boundingBox1X | Pixel x-coordinate of vehicle bounding box vertex 1 | pixel |
+| boundingBox1Y | Pixel y-coordinate of vehicle bounding box vertex 1 | pixel |
+| boundingBox2X | Pixel x-coordinate of vehicle bounding box vertex 2 | pixel |
+| boundingBox2Y | Pixel y-coordinate of vehicle bounding box vertex 2 | pixel |
+| boundingBox3X | Pixel x-coordinate of vehicle bounding box vertex 3 | pixel |
+| boundingBox3Y | Pixel y-coordinate of vehicle bounding box vertex 3 | pixel |
+| boundingBox4X | Pixel x-coordinate of vehicle bounding box vertex 4 | pixel |
+| boundingBox4Y | Pixel y-coordinate of vehicle bounding box vertex 4 | pixel |
+| carCenterXm | x-coordinate of vehicle bounding box center point | meter |
+| carCenterYm | y-coordinate of vehicle bounding box center point | meter |
+| boundingBox1Xm | x-coordinate of vehicle bounding box vertex 1 | meter |
+| boundingBox1Ym | y-coordinate of vehicle bounding box vertex 1 | meter |
+| boundingBox2Xm | x-coordinate of vehicle bounding box vertex 2 | meter |
+| boundingBox2Ym | y-coordinate of vehicle bounding box vertex 2 | meter |
+| boundingBox3Xm | x-coordinate of vehicle bounding box vertex 3 | meter |
+| boundingBox3Ym | y-coordinate of vehicle bounding box vertex 3 | meter |
+| boundingBox4Xm | x-coordinate of vehicle bounding box vertex 4 | meter |
+| boundingBox4Ym | y-coordinate of vehicle bounding box vertex 4 | meter |
 | heading | Vehicle waypoint heading relative to the image coordinate X-axis | Degrees (360 in total) |
 | course | Vehicle waypoint heading relative to the global North | Degrees (360 in total) |
 | speed | Vehicle waypoint speed | Meters per second |
-| objClass | Vehicle type, -1 is undifferentiated, 0 is car, 1 is taxi, 2 is bus, 3 is truck, 4 is motorcycle | - |
+| objClass | Vehicle type, -1 is undifferentiated, 0 is car, 1 is taxi, 2 is bus, 3 is truck, 4 is motorcycle, 5 is pedestrian | - |
 | carCenterLon\* | Global longitude of vehicle bounding box center point | Degrees |
 | carCenterLat\* | Global latitude of vehicle bounding box center point | Degrees |
 
@@ -54,7 +62,7 @@ The vehicle’s bounding box and corresponding points are marked as follows.
 
 ## Intermediate variables
 
-(这些数据可能在统一格式的时候会需要。)
+If available, these data will be provided.
 
 |label | discription |
 |------| ----------- |
@@ -68,18 +76,16 @@ The vehicle’s bounding box and corresponding points are marked as follows.
 
 1 means it can be obtained in the data, 0.5 means it can be obtained after processing, and 0 means it is not included
 
-| Feature        | Citysim | UTE | NGSIM | pNUMA | INTERACTION | ZEN | ROCO | SIND | DLP | I-24 MOTION | 100NDS | highD | inD | roundD |
-|----------------|:-------:|:---:|:-----:|:-----:|:------------:|:---:|:----:|:----:|:---:|:------------:|:------:|:-----:|:---:|:------:|
-| frameNum       | 1 | 1 | 1 | 1 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
-| laneId         | 1 | 1 | 0 | 0 | 0 | - | 0 | - | - | 0.5 | - | 1 | 1 | 1 |
-| carId          | 1 | 1 | 1 | 1 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
-| carCenterX     | 1 | 0.5 | 1 | 0.5 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
-| carCenterY     | 1 | 0.5 | 1 | 0.5 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
-| length         | 1 | 1 | 1 | 0 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
-| width          | 1 | 1 | 1 | 0 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
-| heading        | 1 | 0 | 0 | 0.5 | 1 | - | 1 | - | - | 0 | - | 0 | 1 | 1 |
-| course         | 1 | 1 | 0.5 | 0 | 0 | - | 0 | - | - | 0 | - | 0.5 | 1 | 1 |
-| speed          | 1 | 1 | 1 | 1 | 1 | - | 1 | - | - | 0 | - | 1 | 1 | 1 |
-| vehicle type   | 0 | 0 | 1 | 1 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
-| carCenterLat   | 1 | 0 | 0 | 1 | 0 | - | 1 | - | - | 0 | - | 0 | 1 | 1 |
-| carCenterLon   | 1 | 0 | 0 | 1 | 0 | - | 1 | - | - | 0 | - | 0 | 1 | 1 |
+| Feature           | Citysim | UTE | NGSIM | pNUMA | INTERACTION | ZEN | ROCO | SIND | DLP | I-24 MOTION | 100NDS | highD | inD | roundD |
+|-------------------|:-------:|:---:|:-----:|:-----:|:-----------:|:---:|:----:|:----:|:---:|:-----------:|:------:|:-----:|:---:|:------:|
+| frameNum            | 1 | 1 | 1 | 1 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
+| laneId              | 1 | 1 | 0 | 0 | 0 | - | 0 | - | - | 0.5 | - | 1 | 1 | 1 |
+| carId               | 1 | 1 | 1 | 1 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
+| CenterPositionMeter | 1 | 0.5 | 1 | 0.5 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
+| CenterPositionPixel | 1 | 1 | 1 | 0.5 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
+| boundingBox         | 1 | 1 | 1 | 0 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
+| heading             | 1 | 0 | 0 | 0.5 | 1 | - | 1 | - | - | 0 | - | 0 | 1 | 1 |
+| course              | 1 | 1 | 0.5 | 0 | 0 | - | 0 | - | - | 0 | - | 0.5 | 1 | 1 |
+| speed               | 1 | 1 | 1 | 1 | 1 | - | 1 | - | - | 0 | - | 1 | 1 | 1 |
+| objClass            | 0 | 0 | 1 | 1 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
+| carCenterLat&Lon    | 1 | 0 | 0 | 1 | 0 | - | 1 | - | - | 0 | - | 0 | 1 | 1 |
