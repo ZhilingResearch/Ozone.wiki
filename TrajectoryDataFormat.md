@@ -27,6 +27,7 @@ The coordinate relationship between the provided trajectory position and the bas
 | ---- | ----------- | ---- |
 | frameNum | Frame number of the vehicle waypoint captured at 30 frames per second | - |
 | carId | Vehicle unique identifier that remains consistent for all vehicle waypoints across the entire video | - |
+| laneId | Lane id that the vehicle center position falling in | - |
 | carCenterX | Pixel x-coordinate of vehicle bounding box center point | pixel |
 | carCenterY | Pixel y-coordinate of vehicle bounding box center point | pixel |
 | boundingBox1X | Pixel x-coordinate of vehicle bounding box vertex 1 | pixel |
