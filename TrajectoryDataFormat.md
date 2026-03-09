@@ -6,7 +6,8 @@ This document defines the unified data format for trajectory data provided.
 
 | Name | discription | Unit |
 | ----- | ----------- | --- |
-| fileName | File name | - |
+| datasetName | Dataset name | - |
+| siteName | Site name | - |
 | recordingDate | Recording date of the file (yyyy:mm:dd) | - |
 | weekDay | The day in week day | - |
 | localWeather| Weather records for the day the location was taken | - |
