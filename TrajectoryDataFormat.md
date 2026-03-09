@@ -82,8 +82,8 @@ If available, these data will be provided.
 | frameNum            | 1 | 1 | 1 | 1 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
 | laneId              | 1 | 1 | 0 | 0 | 0 | - | 0 | - | - | 0.5 | - | 1 | 1 | 1 |
 | carId               | 1 | 1 | 1 | 1 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
-| CenterPositionMeter | 1 | 0.5 | 1 | 0.5 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
-| CenterPositionPixel | 1 | 1 | 1 | 0.5 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
+| CenterPositionMeter | 1 | 1 | 1 | 0.5 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
+| CenterPositionPixel | 1 | 1 | 0 | 0 | - | - | 0 | - | - | 0 | - | 1 | 1 | 1 |
 | boundingBox         | 1 | 1 | 1 | 0 | 1 | - | 1 | - | - | 1 | - | 1 | 1 | 1 |
 | heading             | 1 | 0 | 0 | 0.5 | 1 | - | 1 | - | - | 0 | - | 0 | 1 | 1 |
 | course              | 1 | 1 | 0.5 | 0 | 0 | - | 0 | - | - | 0 | - | 0.5 | 1 | 1 |
